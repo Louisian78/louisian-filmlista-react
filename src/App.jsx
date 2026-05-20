@@ -41,8 +41,8 @@ function App() {
   }
 
   function deleteMovie(indexToDelete) {
-    const updateMovies = movies.filter((movie, index) => index !== indexToDelete);
-    setMovies(updateMovies);
+    const updatedMovies = movies.filter((movie, index) => index !== indexToDelete);
+    setMovies(updatedMovies);
   }
   //Sorterar filmerna alfabetiskt
   function sortByTitle() {
@@ -65,12 +65,12 @@ function App() {
       <h1>Louisians filmlista</h1>
 
          <AddMovieForm
-  title={title}
-  setTitle={setTitle}
-  rating={rating}
-  setRating={setRating}
-  handleSubmit={handleSubmit}
-  />
+          title={title}
+          setTitle={setTitle}
+          rating={rating}
+          setRating={setRating}
+          handleSubmit={handleSubmit}
+        />
 
    
 
@@ -79,8 +79,8 @@ function App() {
       <h2>Filmer</h2>
 
       <SortButtons
-      sortByTitle={sortByTitle}
-      sortByRating={sortByRating}
+        sortByTitle={sortByTitle}
+        sortByRating={sortByRating}
       />
       <MovieList movies={movies} deleteMovie={deleteMovie} />
     </div>
