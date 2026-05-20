@@ -2,7 +2,7 @@
 import { useState } from "react";
 import AddMovieForm from "./components/AddMovieForm";
 import MovieList from "./components/MovieList";
-
+import SortButtons from "./components/SortButtons";
 import "./App.css";
 
 function App() {
@@ -77,21 +77,11 @@ function App() {
       <hr />
 
       <h2>Filmer</h2>
-      <button
-          type="button"
-          className="btn btn-primary me-2 mb-3"
-          onClick={sortByTitle}
-          >
-            Sortera alfabetiskt
-          </button>
 
-          <button
-          type="button"
-          className="btn btn-primary mb-3"
-          onClick={sortByRating}
-          >
-            Sortera efter betyg
-            </button> 
+      <SortButtons
+      sortByTitle={sortByTitle}
+      sortByRating={sortByRating}
+      />
       <MovieList movies={movies} deleteMovie={deleteMovie} />
     </div>
   );
